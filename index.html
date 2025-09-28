@@ -1,344 +1,254 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Net Route Academy | Your Guide to Free Cybersecurity Training</title>
+    <title>Interactive Phishing Survival Guide</title>
+    <!-- Chosen Palette: "Dark & Alert" - A base of deep slate (#111827) for the background, complemented by bright white text and a striking amber/orange for alerts, highlights, and interactions. -->
+    <!-- Application Structure Plan: The application is structured as a learning journey: 1. Hook (Stats), 2. Recognize (Interactive Email), 3. Prevent (Action Plan), 4. Recover (Emergency Steps), 5. Prepare (Toolkit). This task-oriented flow (from awareness to action) is more engaging and memorable than the original linear document structure, guiding the user from awareness to action. -->
+    <!-- Visualization & Content Choices: 
+        - Phishing Red Flags -> Goal: Engage & Inform -> Viz: Interactive HTML/CSS Fake Email -> Interaction: User clicks on suspicious elements to reveal explanations. Justification: Teaches recognition through active participation rather than passive reading. Method: Vanilla JS & Tailwind CSS.
+        - 3 Golden Rules -> Goal: Organize & Instruct -> Viz: HTML/CSS Process Flow Diagram -> Interaction: Hover to highlight. Justification: Clearly visualizes the required sequence of actions for better recall. Method: HTML & Tailwind CSS.
+        - Damage Control -> Goal: Quick Reference -> Viz: Interactive Accordion -> Interaction: Click to expand each step. Justification: Organizes emergency information into easily digestible chunks, crucial for a high-stress situation. Method: Vanilla JS & Tailwind CSS.
+        - Pro-Survival Tools -> Goal: Compare & Persuade -> Viz: Bar Chart -> Interaction: Tooltips on hover. Justification: Effectively compares the impact of different security tools, powerfully advocating for MFA and Password Managers. Library: Chart.js (Canvas).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Calm Harmony -->
-    <!-- Application Structure Plan: The application is structured as an interactive dashboard, not a linear report. It prioritizes user action by first presenting the top 3 recommended starting points. The core is an interactive "Learning Path Builder" that allows users to choose between a 'Defender' (Blue Team) or 'Penetration Tester' (Red Team) path, dynamically displaying a guided step-by-step curriculum. This is followed by a filterable library of all resources for self-exploration and a promotional section for video content. This task-oriented design is chosen over a linear report structure to empower users to immediately find relevant information and build a personalized plan, which is more engaging and useful for a beginner seeking direction. -->
-    <!-- Visualization & Content Choices:
-    - Report Info: Top 3 starting points (ISC2, Cisco, Google). Goal: Guide. Viz/Method: Prominent clickable cards. Interaction: Click to navigate. Justification: Provides immediate, high-impact recommendations. Library: Vanilla HTML/JS.
-    - Report Info: Two learning roadmaps (Network Defender, Pen Tester). Goal: Organize/Guide. Viz/Method: Interactive timeline/step-by-step guide built with HTML/CSS. Interaction: User toggles between "Defender" and "Tester" paths to dynamically display the corresponding steps. Justification: Transforms static tables into a personalized, interactive curriculum builder. Library: Vanilla HTML/JS.
-    - Report Info: YouTube Channel Promotion. Goal: Promote/Engage. Viz/Method: Promotional section with a clear call-to-action button. Interaction: Click to navigate to external YouTube playlist. Justification: Provides an alternative learning medium and drives traffic to the user's channel. Library: Vanilla HTML/JS.
-    - Report Info: Full list of all training resources. Goal: Inform/Organize. Viz/Method: A filterable grid of resource cards. Interaction: Users click category buttons (e.g., 'Vendor', 'Labs') to filter the grid. Justification: Allows users to easily browse and find specific types of resources from the comprehensive list. Library: Vanilla HTML/JS.
-    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #FDF8F0;
-            color: #333333;
-        }
-        .nav-link {
-            transition: color 0.3s, border-bottom-color 0.3s;
-            border-bottom: 2px solid transparent;
-        }
-        .nav-link:hover {
-            color: #4A90E2;
-            border-bottom-color: #4A90E2;
-        }
-        .btn-primary {
-            background-color: #4A90E2;
-            color: #FFFFFF;
-            transition: background-color 0.3s, transform 0.2s;
-            transform: scale(1);
-        }
-        .btn-primary:hover {
-            background-color: #357ABD;
-            transform: scale(1.05);
-        }
-        .btn-secondary {
-            background-color: #E0E7FF;
-            color: #4A90E2;
-            transition: background-color 0.3s, transform 0.2s;
-             transform: scale(1);
-        }
-        .btn-secondary:hover {
-            background-color: #C7D2FE;
-             transform: scale(1.05);
-        }
-        .card {
-            background-color: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 0.75rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-        }
-        .path-toggle.active {
-            background-color: #4A90E2;
-            color: #FFFFFF;
-            box-shadow: 0 4px 14px 0 rgba(74, 144, 226, 0.39);
-        }
-        .path-toggle {
-            background-color: #FFFFFF;
-            color: #333333;
-            border: 1px solid #E5E7EB;
-            transition: all 0.3s;
-        }
-        .filter-btn.active {
-            background-color: #4A90E2;
-            color: #ffffff;
-            font-weight: 600;
-        }
-        .step-connector::before {
-            content: '';
-            position: absolute;
-            top: 1.25rem;
-            left: calc(1.25rem - 1px);
-            bottom: -1.25rem;
-            width: 2px;
-            background-color: #CBD5E1;
-            z-index: -1;
-        }
-        .timeline-step:last-child .step-connector::before {
-            display: none;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #111827; color: #f9fafb; }
+        .card { background-color: #1f2937; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3); padding: 1.5rem; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 40vh; max-height: 400px; }
+        .nav-link { color: #d1d5db; transition: color 0.2s; }
+        .nav-link:hover { color: #f59e0b; }
+        .interactive-element { cursor: pointer; border: 2px dashed transparent; border-radius: 4px; transition: all 0.2s ease-in-out; }
+        .interactive-element:hover { border-color: #f59e0b; background-color: #374151; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
     </style>
 </head>
-<body class="antialiased">
+<body class="bg-gray-900">
 
-    <header class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-xl font-bold text-gray-800">
-                <span class="text-[#4A90E2]">Net Route</span><span class="text-gray-600"> Academy</span>
+    <header class="bg-[#1f2937]/90 backdrop-blur-lg sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-white">The Ultimate Phishing Survival Guide 🎣 Net Route Academy</div>
+            <div class="hidden md:flex space-x-6 text-gray-300 font-medium">
+                <a href="#recognize" class="nav-link">Recognize</a>
+                <a href="#prevent" class="nav-link">Prevent</a>
+                <a href="#recover" class="nav-link">Recover</a>
+                <a href="#prepare" class="nav-link">Prepare</a>
             </div>
-            <div class="hidden md:flex space-x-8">
-                <a href="#start" class="nav-link font-medium">Get Started</a>
-                <a href="#paths" class="nav-link font-medium">Learning Paths</a>
-                <a href="#resources" class="nav-link font-medium">All Resources</a>
-                <a href="#videos" class="nav-link font-medium">Video Guides</a>
-            </div>
-            <a href="#start" class="md:hidden btn-secondary font-semibold py-2 px-4 rounded-full text-sm">Start</a>
         </nav>
     </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="py-20 md:py-32 text-center bg-white">
-            <div class="container mx-auto px-6">
-                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 leading-tight">Your Cybersecurity Career Starts Here.</h1>
-                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">A world-class, entry-level cybersecurity education is fully attainable at little to no cost. This guide helps you navigate the best free training, certifications, and hands-on labs to launch your career.</p>
-                <div class="mt-10">
-                    <a href="#start" class="btn-primary font-semibold py-4 px-8 rounded-full text-lg">Find Your Starting Point</a>
+    <main class="container mx-auto p-4 md:p-8">
+        <section class="text-center py-12">
+            <h1 class="text-4xl md:text-6xl font-black text-red-500 mb-4">Stop the Scam Before It Starts</h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">Phishing isn't a hack; it's a manipulation trick. This guide teaches you to spot the lure, reject the hook, and secure your digital life through interactive examples.</p>
+        </section>
+
+        <section id="recognize" class="mb-16 scroll-mt-20">
+            <div class="card">
+                <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-2">Can You Spot the Phish?</h2>
+                <p class="text-center text-gray-400 mb-8">This looks like an email from a major company, but it's a scam. Click on the red flags to see why. The goal is to train your eyes to see the inconsistencies that give the scammers away.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div class="lg:col-span-2 p-6 border border-gray-700 rounded-lg bg-gray-800 shadow-inner">
+                        <div class="flex justify-between items-center border-b border-gray-700 pb-3 mb-3">
+                            <div>
+                                <p class="font-bold text-white">Apple Support <span class="font-normal text-gray-400 interactive-element" data-flag="sender">&lt;apple-secure-billing-7832@gmail.com&gt;</span></p>
+                                <p class="text-sm text-gray-400">To: you@youremail.com</p>
+                            </div>
+                            <span class="text-sm text-gray-400">2 min ago</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-red-400 interactive-element" data-flag="tone">Urgent Responce Required: Your Accout is Suspended!</h3>
+                        <div class="space-y-4 text-gray-200">
+                            <p class="interactive-element" data-flag="greeting">Dear Valued Customer,</p>
+                            <p>We detected unusual activity on your account. For your safety, we have temporarily suspended it. To restore access, you must verify your identity immediately.</p>
+                            <p>Please click the link below to login and confirm your details. Failure to do so within 2 hours will result in permanent account closure.</p>
+                            <a href="#" class="text-blue-400 underline interactive-element" data-flag="link" onclick="event.preventDefault();">https://my-apple-account.com/verify-login</a>
+                            <p class="mt-4">Thank upu,<br>Apple Support Team</p>
+                        </div>
+                    </div>
+                    <div id="explanation-box" class="p-6 bg-amber-900/40 border border-amber-800 rounded-lg min-h-[200px]">
+                        <h4 class="font-bold text-amber-300 mb-2">Explanation</h4>
+                        <p class="text-amber-200" id="explanation-text">Click on the highlighted parts of the email to learn about each red flag.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Get Started Section -->
-        <section id="start" class="py-16 md:py-24">
-            <div class="container mx-auto px-6">
-                <div class="text-center">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Where to Start? Top 3 Recommendations</h2>
-                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">For the biggest impact and best value, begin your journey with one of these premier, no-cost programs. They provide globally-recognized credentials and a strong foundation.</p>
+        <section id="prevent" class="mb-16 scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-2">Your 3-Step Defense Plan</h2>
+            <p class="text-center text-gray-400 mb-8">If you're ever suspicious, don't guess. Follow this sequence every time to stay safe. This is your most powerful defense against any phishing attempt.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <div class="card h-full flex flex-col items-center text-center">
+                    <div class="text-5xl mb-2 text-yellow-500">🥇</div>
+                    <h3 class="text-xl font-bold text-white">1. STOP. The Link is Lava.</h3>
+                    <p class="text-gray-400 mt-2">The moment you feel pressure or panic, stop. Do not click, reply, or forward. A legitimate issue will not require instant action via an unverified email.</p>
                 </div>
-                <div class="mt-12 grid md:grid-cols-3 gap-8">
-                    <!-- ISC2 Card -->
-                    <a href="https://www.isc2.org/Certifications/CC" target="_blank" rel="noopener noreferrer" class="card block p-8">
-                        <div class="text-4xl">🏅</div>
-                        <h3 class="text-2xl font-bold mt-4">ISC2 Certified in Cybersecurity (CC)</h3>
-                        <p class="mt-2 text-gray-600">The gold standard. Get free official training and a free exam voucher from a globally respected certification body. The most direct path to a recognized credential.</p>
-                        <span class="mt-6 inline-block font-semibold text-[#4A90E2]">Get Certified &rarr;</span>
-                    </a>
-                    <!-- Cisco Card -->
-                    <a href="https://www.netacad.com/career-paths/cybersecurity" target="_blank" rel="noopener noreferrer" class="card block p-8">
-                        <div class="text-4xl">🌐</div>
-                        <h3 class="text-2xl font-bold mt-4">Cisco Jr. Cybersecurity Analyst</h3>
-                        <p class="mt-2 text-gray-600">A free 120-hour structured career path from a networking giant. Provides deep foundational knowledge and prepares you for an industry-recognized certification.</p>
-                        <span class="mt-6 inline-block font-semibold text-[#4A90E2]">Start Learning &rarr;</span>
-                    </a>
-                    <!-- Google Card -->
-                    <a href="https://www.coursera.org/professional-certificates/google-cybersecurity" target="_blank" rel="noopener noreferrer" class="card block p-8">
-                        <div class="text-4xl">💻</div>
-                        <h3 class="text-2xl font-bold mt-4">Google Cybersecurity Certificate</h3>
-                        <p class="mt-2 text-gray-600">An employer-recognized professional certificate. Access it completely free by applying for Coursera's financial aid. Learn job-ready skills directly from Google.</p>
-                        <span class="mt-6 inline-block font-semibold text-[#4A90E2]">Apply for Aid &rarr;</span>
-                    </a>
+                <div class="card h-full flex flex-col items-center text-center">
+                    <div class="text-5xl mb-2 text-gray-400">🥈</div>
+                    <h3 class="text-xl font-bold text-white">2. Verify Independently.</h3>
+                    <p class="text-gray-400 mt-2">Open a new browser tab and type the official website address yourself (e.g., `apple.com`). Log in there. If the alert is real, you'll see it on your account dashboard.</p>
+                </div>
+                 <div class="card h-full flex flex-col items-center text-center">
+                    <div class="text-5xl mb-2 text-yellow-700">🥉</div>
+                    <h3 class="text-xl font-bold text-white">3. Always Use MFA.</h3>
+                    <p class="text-gray-400 mt-2">Multi-Factor Authentication is your safety net. Even if a scammer steals your password, they can't log in without the code from your phone.</p>
                 </div>
             </div>
         </section>
-        
-        <!-- Learning Paths Section -->
-        <section id="paths" class="py-16 md:py-24 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Build Your Learning Path</h2>
-                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Choose a career focus to see a curated, step-by-step roadmap. These paths integrate certifications, courses, and hands-on labs to make you job-ready.</p>
-                </div>
-                <div id="path-selector" class="mt-10 flex justify-center space-x-4">
-                    <button data-path="defender" class="path-toggle active flex items-center space-x-2 font-semibold py-3 px-6 rounded-full text-lg">
-                        <span>🛡️</span>
-                        <span>Network Defender</span>
+
+        <section id="recover" class="mb-16 scroll-mt-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-2">Emergency Protocol: Post-Click Damage Control</h2>
+            <p class="text-center text-gray-400 mb-8">Accidentally clicked a link or entered your password? Don't panic. Acting fast can make all the difference. Click each step to see what you need to do.</p>
+            <div class="max-w-3xl mx-auto space-y-3">
+                <div class="accordion-item bg-[#1f2937] rounded-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-4 text-left font-semibold text-lg text-white">
+                        <span>1. Disconnect from the Internet</span>
+                        <span class="accordion-icon text-2xl text-gray-500">+</span>
                     </button>
-                    <button data-path="tester" class="path-toggle flex items-center space-x-2 font-semibold py-3 px-6 rounded-full text-lg">
-                        <span>⚔️</span>
-                        <span>Penetration Tester</span>
+                    <div class="accordion-content">
+                        <p class="p-4 pt-0 text-gray-400">Immediately turn off your device's Wi-Fi and unplug any ethernet cables. This can stop malware from sending your data to the attacker or spreading to other devices on your network.</p>
+                    </div>
+                </div>
+                <div class="accordion-item bg-[#1f2937] rounded-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-4 text-left font-semibold text-lg text-white">
+                        <span>2. Change Your Passwords</span>
+                        <span class="accordion-icon text-2xl text-gray-500">+</span>
                     </button>
+                    <div class="accordion-content">
+                        <p class="p-4 pt-0 text-gray-400">Using a different, trusted device (like your phone), immediately change the password for the compromised account. If you reuse that password anywhere else, change it on those sites too.</p>
+                    </div>
                 </div>
-
-                <div id="path-content" class="mt-12 max-w-3xl mx-auto">
-                    <!-- Dynamic content will be injected here -->
+                <div class="accordion-item bg-[#1f2937] rounded-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-4 text-left font-semibold text-lg text-white">
+                        <span>3. Run an Antivirus Scan</span>
+                        <span class="accordion-icon text-2xl text-gray-500">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-4 pt-0 text-gray-400">If you downloaded an attachment or clicked a suspicious link, run a full, updated antivirus scan on your computer to find and remove any potential threats.</p>
+                    </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- All Resources Section -->
-        <section id="resources" class="py-16 md:py-24">
-            <div class="container mx-auto px-6">
-                <div class="text-center">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Explore All Free Resources</h2>
-                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Dive into the complete library of free training platforms. Filter by category to find the perfect course, lab, or certification program for your needs.</p>
-                </div>
-                <div id="resource-filters" class="mt-10 flex flex-wrap justify-center gap-2 md:gap-4">
-                    <button data-filter="all" class="filter-btn active font-medium py-2 px-4 rounded-full">All</button>
-                    <button data-filter="cert" class="filter-btn font-medium py-2 px-4 rounded-full">Foundational Certs</button>
-                    <button data-filter="vendor" class="filter-btn font-medium py-2 px-4 rounded-full">Vendor Training</button>
-                    <button data-filter="hands-on" class="filter-btn font-medium py-2 px-4 rounded-full">Hands-On Labs</button>
-                    <button data-filter="mooc" class="filter-btn font-medium py-2 px-4 rounded-full">University / MOOC</button>
-                </div>
-                <div id="resource-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Resource cards will be injected here -->
-                </div>
-            </div>
-        </section>
-        
-        <!-- YouTube Promo Section -->
-        <section id="videos" class="py-16 md:py-24 bg-white">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Learn with Net Route Academy on YouTube</h2>
-                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Prefer learning by watching? Our YouTube channel has a dedicated playlist to walk you through key cybersecurity concepts, career advice, and tool demonstrations. Watch, learn, and subscribe!</p>
-                <div class="mt-10">
-                    <a href="https://www.youtube.com/watch?v=Ecoa8DEMVWM&list=PLYZd1M5uUIXHc0pSbHzW3WwagaSGPG-eJ" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center font-semibold py-4 px-8 rounded-full text-lg">
-                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.78 22 12 22 12s0 3.22-.42 4.814a2.506 2.506 0 0 1-1.768 1.768c-1.594.42-7.812.42-7.812.42s-6.218 0-7.812-.42a2.506 2.506 0 0 1-1.768-1.768C2 15.22 2 12 2 12s0-3.22.42-4.814a2.506 2.506 0 0 1 1.768-1.768C5.782 5 12 5 12 5s6.218 0 7.812.418ZM9.94 15.582V8.418L15.832 12 9.94 15.582Z" clip-rule="evenodd" /></svg>
-                        <span>Watch the Cybersecurity Playlist</span>
-                    </a>
+                <div class="accordion-item bg-[#1f2937] rounded-lg border border-gray-700">
+                    <button class="accordion-header w-full flex justify-between items-center p-4 text-left font-semibold text-lg text-white">
+                        <span>4. Report the Phishing Attempt</span>
+                        <span class="accordion-icon text-2xl text-gray-500">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-4 pt-0 text-gray-400">Report the email to your email provider (e.g., Gmail, Outlook), your IT department if at work, and the company that was being impersonated. This helps them block the attacker and protect others.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <section id="prepare" class="mb-16 scroll-mt-20">
+            <div class="card">
+                <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-2">Arm Your Digital Self: Pro-Survival Tools</h2>
+                <p class="text-center text-gray-400 mb-8">Layering your defenses makes you a much harder target. This chart shows how effective different tools are at preventing a full account takeover, even if a phisher gets your password.</p>
+                <div class="chart-container">
+                    <canvas id="toolsChart"></canvas>
+                </div>
+            </div>
+        </section>
     </main>
-
-    <footer class="bg-gray-800 text-white">
-        <div class="container mx-auto px-6 py-8 text-center">
-            <p>&copy; 2024 Net Route Academy. Developed and conceptualized by Net Route Academy.</p>
-            <p class="text-sm text-gray-400 mt-2">This is an informational tool and not affiliated with any of the organizations listed.</p>
-        </div>
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p>Stay safe, stay suspicious, and remember that clicking nothing is always safer than clicking the wrong thing.</p>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-
-            // --- DATA ---
-            const learningPaths = {
-                defender: [
-                    { step: 1, title: 'Foundational Certification', platform: 'ISC2', description: 'Start with the globally recognized ISC2 Certified in Cybersecurity (CC). The training and exam are free.', outcome: 'ISC2 CC Credential', icon: '🏅' },
-                    { step: 2, title: 'Networking & Defense Deep Dive', platform: 'Cisco Networking Academy', description: 'Complete the 120-hour Junior Cybersecurity Analyst path for deep, practical knowledge.', outcome: 'Jr. Cybersecurity Analyst Badge', icon: '🌐' },
-                    { step: 3, title: 'Enterprise & Cloud Security', platform: 'Microsoft Learn', description: 'Learn security in an enterprise context with the SC-900 learning path.', outcome: 'Knowledge of Defender & Sentinel', icon: '☁️' },
-                    { step: 4, title: 'Practical Defensive Skills', platform: 'TryHackMe / Cybrary', description: 'Get hands-on with network monitoring, forensics, and incident response labs.', outcome: 'Practical Blue Team Skills', icon: '🔬' },
-                    { step: 5, title: 'Specialize in Network Hardware', platform: 'Fortinet Training', description: 'Gain specific knowledge of firewall technology with the free NSE 1 & 2 courses.', outcome: 'Fortinet NSE 1 & 2 Badges', icon: '🛡️' }
-                ],
-                tester: [
-                    { step: 1, title: 'Ethical Hacking Foundations', platform: 'EC-Council (CodeRed)', description: 'Begin with the Ethical Hacking Essentials course for core offensive security concepts.', outcome: 'E|HE Certificate', icon: '🎓' },
-                    { step: 2, title: 'Practical Hacking Skills', platform: 'TryHackMe', description: 'Get extensive hands-on practice with enumeration, exploitation, and web attacks.', outcome: 'Hands-on Red Team Skills', icon: '⚔️' },
-                    { step: 3, title: 'Structured Offensive Modules', platform: 'Hack The Box Academy', description: 'Tackle module-based learning on specific attack vectors like Active Directory and SQL injection.', outcome: 'Deeper Hacking Knowledge', icon: '🎯' },
-                    { step: 4, title: 'Build a Job-Ready Portfolio', platform: 'Google / Coursera', description: 'Complete the Google Cybersecurity Certificate (via financial aid) for a comprehensive, employer-recognized credential.', outcome: 'Google Cybersecurity Certificate', icon: '💼' },
-                    { step: 5, title: 'Master a Pentesting OS', platform: 'Cybrary', description: 'Complete the free Kali Linux fundamentals course to master the standard toolset for penetration testing.', outcome: 'Kali Linux Proficiency', icon: '🐧' }
-                ]
+            const flagExplanations = {
+                sender: '<strong>Suspicious Sender:</strong> Legitimate companies like Apple will never use a generic email address like "@gmail.com". The display name is easy to fake; always check the actual address.',
+                tone: '<strong>Urgent/Threatening Tone:</strong> Scammers use words like "Urgent" and "Suspended" to create panic. They also use typos ("Responce", "Accout") that a real company would not. This pressure makes you act before you think.',
+                greeting: '<strong>Generic Greeting:</strong> "Dear Valued Customer" is a huge red flag. A real company you have an account with will almost always use your actual name.',
+                link: '<strong>Suspicious Link:</strong> Always hover your mouse over a link before clicking! The text might look right, but the actual destination URL would be a fake site. On mobile, long-press the link to see the real URL.'
             };
 
-            const allResources = [
-                { name: 'ISC2 Certified in Cybersecurity (CC)', category: 'cert', desc: 'Free official training and exam for a globally recognized entry-level certification.', link: 'https://www.isc2.org/Certifications/CC', icon: '🏅'},
-                { name: 'Cisco Jr. Cybersecurity Analyst', category: 'cert', desc: 'A 120-hour free career path covering networking, defense, and threat management.', link: 'https://www.netacad.com/career-paths/cybersecurity', icon: '🌐' },
-                { name: 'Google Cybersecurity Certificate', category: 'mooc', desc: 'Top-rated professional certificate on Coursera. Access for free via financial aid application.', link: 'https://www.coursera.org/professional-certificates/google-cybersecurity', icon: '💻' },
-                { name: 'IBM Cybersecurity Analyst', category: 'mooc', desc: 'Another excellent professional certificate on Coursera, also accessible via financial aid.', link: 'https://www.coursera.org/professional-certificates/ibm-cybersecurity-analyst', icon: '💼' },
-                { name: 'Fortinet NSE 1 & 2', category: 'vendor', desc: 'Free self-paced training on the threat landscape and security fundamentals from a leading vendor.', link: 'https://training.fortinet.com/', icon: '🛡️' },
-                { name: 'Microsoft Security Fundamentals (SC-900)', category: 'vendor', desc: 'Free learning paths on Microsoft Learn to master cloud and enterprise security concepts.', link: 'https://learn.microsoft.com/en-us/training/browse/?roles=security-engineer', icon: '☁️' },
-                { name: 'EC-Council Essentials Series', category: 'vendor', desc: 'Free courses on Ethical Hacking, Network Defense, and Digital Forensics.', link: 'https://codered.eccouncil.org/series/essentials-series', icon: '⚔️' },
-                { name: 'TryHackMe', category: 'hands-on', desc: 'A beginner-friendly, gamified platform with hundreds of free labs to learn by doing.', link: 'https://tryhackme.com/', icon: '🔬' },
-                { name: 'Hack The Box Academy', category: 'hands-on', desc: 'Structured, module-based learning with a generous free tier for core IT and hacking skills.', link: 'https://academy.hackthebox.com/', icon: '🎯' },
-                { name: 'Cybrary', category: 'mooc', desc: 'Freemium platform with 50+ free courses, labs, and a full foundational career path.', link: 'https://www.cybrary.it/', icon: '📚' },
-                { name: 'HarvardX: CS50\'s Intro to Cybersecurity', category: 'mooc', desc: 'Audit a world-class introductory course from Harvard for free on the edX platform.', link: 'https://www.edx.org/learn/cybersecurity/harvard-university-cs50-s-introduction-to-cybersecurity', icon: '🎓' }
-            ];
-
-            // --- Learning Path Logic ---
-            const pathSelector = document.getElementById('path-selector');
-            const pathContent = document.getElementById('path-content');
-            
-            function renderPath(pathName) {
-                const pathData = learningPaths[pathName];
-                pathContent.innerHTML = pathData.map(item => `
-                    <div class="timeline-step relative flex items-start space-x-4 pb-8">
-                        <div class="step-connector">
-                            <div class="h-10 w-10 rounded-full bg-[#4A90E2] text-white flex items-center justify-center text-xl font-bold">${item.icon}</div>
-                        </div>
-                        <div class="pt-1.5 flex-1">
-                            <p class="text-sm font-semibold text-gray-500">STEP ${item.step} - ${item.platform}</p>
-                            <h4 class="text-xl font-bold mt-1 text-gray-900">${item.title}</h4>
-                            <p class="mt-1 text-gray-600">${item.description}</p>
-                            <p class="mt-2 text-sm font-medium text-gray-800 bg-blue-100/50 inline-block px-3 py-1 rounded-full">✓ ${item.outcome}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
-
-            pathSelector.addEventListener('click', (e) => {
-                const button = e.target.closest('button');
-                if (button) {
-                    const selectedPath = button.dataset.path;
-                    
-                    // Update button styles
-                    pathSelector.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
-                    // Render content
-                    renderPath(selectedPath);
-                }
-            });
-
-            // Initial render
-            renderPath('defender');
-
-            // --- Resource Grid Logic ---
-            const resourceGrid = document.getElementById('resource-grid');
-            const resourceFilters = document.getElementById('resource-filters');
-
-            function renderResources(filter = 'all') {
-                const filteredResources = filter === 'all' 
-                    ? allResources 
-                    : allResources.filter(r => r.category === filter);
-
-                resourceGrid.innerHTML = filteredResources.map(res => `
-                    <a href="${res.link}" target="_blank" rel="noopener noreferrer" class="card block p-6">
-                        <div class="flex items-center">
-                            <span class="text-3xl mr-4">${res.icon}</span>
-                            <h4 class="text-xl font-bold flex-1">${res.name}</h4>
-                        </div>
-                        <p class="mt-3 text-gray-600">${res.desc}</p>
-                    </a>
-                `).join('');
-            }
-            
-            resourceFilters.addEventListener('click', (e) => {
-                const button = e.target.closest('button');
-                if(button) {
-                    const filter = button.dataset.filter;
-                    
-                    resourceFilters.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
-                    renderResources(filter);
-                }
-            });
-            
-            // Initial render
-            renderResources('all');
-
-            // Smooth scrolling
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
+            const explanationText = document.getElementById('explanation-text');
+            document.querySelectorAll('.interactive-element').forEach(el => {
+                el.addEventListener('click', () => {
+                    const flag = el.dataset.flag;
+                    if (flagExplanations[flag]) {
+                        explanationText.innerHTML = flagExplanations[flag];
+                    }
                 });
+            });
+
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.accordion-icon');
+                    const item = header.parentElement;
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.textContent = '+';
+                        item.classList.remove('bg-gray-800');
+                    } else {
+                        document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                        document.querySelectorAll('.accordion-icon').forEach(i => i.textContent = '+');
+                        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('bg-gray-800'));
+                        
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.textContent = '-';
+                        item.classList.add('bg-gray-800');
+                    }
+                });
+            });
+
+            const chartConfig = {
+                color: '#f9fafb',
+                backgroundColor: '#1f2937'
+            };
+
+            const toolsCtx = document.getElementById('toolsChart').getContext('2d');
+            new Chart(toolsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Multi-Factor Auth (MFA)', 'Password Manager', 'OS/Antivirus Updates', 'Browser Security Extensions'],
+                    datasets: [{
+                        label: 'Effectiveness in Preventing Account Takeover',
+                        data: [99.9, 90, 75, 60],
+                        backgroundColor: ['#10b981', '#2dd4bf', '#60a5fa', '#a5b4fc'],
+                        borderRadius: 4,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { display: false, color: '#4b5563' },
+                            ticks: {
+                                color: chartConfig.color,
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                             }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: {
+                                color: chartConfig.color
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Effectiveness: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
             });
         });
     </script>
